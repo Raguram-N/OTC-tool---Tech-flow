@@ -1,39 +1,43 @@
-```mermaid
-flowchart TD
+````mermaid
+flowchart LR
     %% Frontend Entry
-    subgraph FRONTEND_TOP ["Frontend"]
-        A["Upload Document"]
+    subgraph UI_IN ["Frontend"]
+        A["Upload<br/>Document"]
     end
 
     %% Backend Boundary
     subgraph BACKEND ["Backend System"]
-        B["File Validation & OCR"] --> C
+        direction LR
         
-        subgraph AI_PROCESSING ["AI & Memory Layer"]
-            C["Vector Store"] <--> D[["Harvey AI API"]]
+        B["Text extraction & <br/> clean up"] ==>  c["Secured inputs + <br/> customized prompts"] ==> AI
+        
+        subgraph AI [" AI & Memory Layer "]
+            direction TB
+            C[("Vector Store")] <--> D[["Harvey AI"]]
         end
         
-        D --> E
+        AI ==> AN
         
-        subgraph ANALYSIS ["Logic Engine"]
-            F["Market Data API"] --> E["Rule Engine"]
+        subgraph AN [" Logic Engine "]
+            direction TB
+            F["External Market Data"] <--> E["Internal Rule Engine"]
         end
         
-        E --> G["Result Formatter"]
+        AN ==> G["output<br/>Clean up & Format"]
     end
 
     %% Frontend Exit
-    subgraph FRONTEND_BOTTOM ["Frontend"]
-        H["Results Dashboard"]
+    subgraph UI_OUT ["Frontend"]
+        H["Results<br/>Dashboard"]
     end
 
-    %% Cross-Boundary Connections
-    A --> B
-    G --> H
+    %% Main Connections
+    A ==> B
+    G ==> H
 
-    %% Classic Styling (Black & White)
+    %% Classic Styling
     style BACKEND fill:none,stroke:#000,stroke-width:2px,stroke-dasharray: 5 5
-    style AI_PROCESSING fill:none,stroke:#333,stroke-width:1px
-    style ANALYSIS fill:none,stroke:#333,stroke-width:1px
-    style FRONTEND_TOP fill:none,stroke:#000,stroke-width:1px
-    style FRONTEND_BOTTOM fill:none,stroke:#000,stroke-width:1px
+    style AI fill:none,stroke:#666,stroke-width:1px
+    style AN fill:none,stroke:#666,stroke-width:1px
+    style UI_IN fill:none,stroke:#000,stroke-width:1px
+    style UI_OUT fill:none,stroke:#000,stroke-width:1px
