@@ -1,22 +1,39 @@
 ```mermaid
 flowchart TD
-    A["Frontend:<br>Upload Document"] --> B["Backend:<br>File Handling"]
-    B --> C["Text Extraction<br>& Cleaning"]
-    C --> D["Secured inputs + prompts"]
-    D --> E["AI Layer:<br>Send to Harvey AI API"]
-    E --> F["AI Output:<br>Clause Extraction"]
-    F --> G["Data Normalization<br>Layer"]
+    %% Frontend Entry
+    subgraph FRONTEND_TOP ["Frontend"]
+        A["Upload Document"]
+    end
 
-    %% The Separate Box
-    H["Market Data Layer:<br>Fetch Live Rates"] 
+    %% Backend Boundary
+    subgraph BACKEND ["Backend System"]
+        B["File Validation & OCR"] --> C
+        
+        subgraph AI_PROCESSING ["AI & Memory Layer"]
+            C["Vector Store"] <--> D[["Harvey AI API"]]
+        end
+        
+        D --> E
+        
+        subgraph ANALYSIS ["Logic Engine"]
+            F["Market Data API"] --> E["Rule Engine"]
+        end
+        
+        E --> G["Result Formatter"]
+    end
 
-    %% Rule Engine Integration
-    G --> I["Rule Engine:<br>Apply Policy Validation"]
-    H --> I
+    %% Frontend Exit
+    subgraph FRONTEND_BOTTOM ["Frontend"]
+        H["Results Dashboard"]
+    end
 
-    I --> J["Final Output<br>Formatter"]
-    J --> K["Frontend:<br>Display Results Table"]
+    %% Cross-Boundary Connections
+    A --> B
+    G --> H
 
-    %% Styling to ensure contrast
-    style H fill:#f0f4ff,stroke:#0052cc,stroke-width:2px
-    style I fill:#fff4e6,stroke:#fb8c00,stroke-width:2px
+    %% Classic Styling (Black & White)
+    style BACKEND fill:none,stroke:#000,stroke-width:2px,stroke-dasharray: 5 5
+    style AI_PROCESSING fill:none,stroke:#333,stroke-width:1px
+    style ANALYSIS fill:none,stroke:#333,stroke-width:1px
+    style FRONTEND_TOP fill:none,stroke:#000,stroke-width:1px
+    style FRONTEND_BOTTOM fill:none,stroke:#000,stroke-width:1px
