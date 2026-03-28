@@ -1,43 +1,46 @@
 ````mermaid
-flowchart LR
-    %% Frontend Entry
-    subgraph UI_IN ["Frontend"]
-        A["Upload<br/>Document"]
+flowchart TD
+    %% Frontend Top
+    subgraph FT ["Frontend"]
+        A["Upload Document"]
     end
 
-    %% Backend Boundary
-    subgraph BACKEND ["Backend System"]
-        direction LR
+    %% Main Backend
+    subgraph BE ["Backend System"]
+        direction TB
         
-        B["Text extraction & <br/> clean up"] ==>  c["Secured inputs + <br/> customized prompts"] ==> AI
+        B["Text Extraction &<br/>Clean Up"] --> C
         
-        subgraph AI [" AI & Memory Layer "]
+        %% AI Layer
+        subgraph AI ["<br/><b>AI & Memory Layer</b><br/>&nbsp;"]
             direction TB
-            C[("Vector Store")] <--> D[["Harvey AI"]]
+            C["Secured Inputs &<br/>Custom Prompts"] --> D[["Harvey AI"]]
+            D <--> E[("Vector Store")]
         end
         
-        AI ==> AN
+        D --> F
         
-        subgraph AN [" Logic Engine "]
+        %% Logic Layer
+        subgraph LOGIC ["<br/><b>Logic Engine</b><br/>&nbsp;"]
             direction TB
-            F["External Market Data"] <--> E["Internal Rule Engine"]
+            G["External Market Data"] --> F["Internal Rule Engine"]
         end
         
-        AN ==> G["output<br/>Clean up & Format"]
+        F --> H["Output Clean Up & Format"]
     end
 
-    %% Frontend Exit
-    subgraph UI_OUT ["Frontend"]
-        H["Results<br/>Dashboard"]
+    %% Frontend Bottom
+    subgraph FB ["<br/><b>Frontend</b><br/>&nbsp;"]
+        I["Results Dashboard"]
     end
 
-    %% Main Connections
+    %% Main Flow Connections
     A ==> B
-    G ==> H
+    H ==> I
 
     %% Classic Styling
-    style BACKEND fill:none,stroke:#000,stroke-width:2px,stroke-dasharray: 5 5
-    style AI fill:none,stroke:#666,stroke-width:1px
-    style AN fill:none,stroke:#666,stroke-width:1px
-    style UI_IN fill:none,stroke:#000,stroke-width:1px
-    style UI_OUT fill:none,stroke:#000,stroke-width:1px
+    style BE fill:none,stroke:#000,stroke-width:2px,stroke-dasharray: 5 5
+    style AI fill:none,stroke:#000,stroke-width:1px
+    style LOGIC fill:none,stroke:#000,stroke-width:1px
+    style FT fill:none,stroke:#000,stroke-width:1px
+    style FB fill:none,stroke:#000,stroke-width:1px
