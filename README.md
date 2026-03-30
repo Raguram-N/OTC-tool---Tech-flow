@@ -15,7 +15,7 @@ flowchart TD
         subgraph AI ["<br/><b>AI & Memory Layer</b><br/>&nbsp;"]
             direction TB
             C["Secured Inputs &<br/>Custom Prompts"] --> D[["Harvey AI"]]
-            D <--> E[("Vector Store")]
+            D --> E[("Vector Store")]
         end
         
         D --> F
